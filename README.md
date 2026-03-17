@@ -16,12 +16,12 @@ Aplicación web completa que implementa el flujo **catálogo → carrito → con
 
 ```bash
 # Si es repositorio:
-git clone <URL_DEL_REPO>
-cd ecommerce_vacadari
+git clone https://github.com/Iridah/ecommerce-vacadari-m8
+cd ecommerce-vacadari-m8
 
 # Si es .zip:
-unzip ecommerce_vacadari.zip
-cd ecommerce_vacadari
+unzip ecommerce-vacadari-m8-asilvaq.zip
+cd ecommerce-vacadari-m8
 ```
 
 ### 2. Crear y activar entorno virtual
