@@ -1,0 +1,196 @@
+/* ─── Vacadari E-Commerce · Custom Styles ─────────────────────────────────── */
+
+:root {
+  --vacadari-primary:   #E65100;   /* naranja oscuro */
+  --vacadari-mid:       #F57C00;   /* naranja medio */
+  --vacadari-light:     #FFF3E0;   /* naranja muy claro */
+  --vacadari-dark:      #BF360C;   /* naranja muy oscuro */
+  --text-main:          #1C2833;
+  --text-muted:         #6c757d;
+  --radius:             .5rem;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content { flex: 1; }
+
+/* ─── Brand colors ───────────────────────────────────────────────────────── */
+.bg-vacadari        { background-color: var(--vacadari-primary) !important; }
+.text-vacadari      { color: var(--vacadari-primary) !important; }
+.border-vacadari    { border-color: var(--vacadari-primary) !important; }
+
+.btn-vacadari {
+  background-color: var(--vacadari-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 500;
+  transition: background .18s, transform .12s, box-shadow .18s;
+}
+.btn-vacadari:hover, .btn-vacadari:focus {
+  background-color: var(--vacadari-dark);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(230,81,0,.35);
+  transform: translateY(-1px);
+}
+.btn-vacadari:active { transform: translateY(0); }
+
+.btn-outline-vacadari {
+  color: var(--vacadari-primary);
+  border: 1.5px solid var(--vacadari-primary);
+  border-radius: var(--radius);
+  font-weight: 500;
+  background: transparent;
+  transition: all .18s;
+}
+.btn-outline-vacadari:hover {
+  background: var(--vacadari-primary);
+  color: #fff;
+}
+
+/* ─── Navbar ─────────────────────────────────────────────────────────────── */
+.navbar.bg-vacadari { background-color: #BF360C !important; }
+
+.brand-text {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -.5px;
+}
+.brand-sub {
+  font-size: .75rem;
+  opacity: .7;
+  border-left: 1px solid rgba(255,255,255,.3);
+  padding-left: .5rem;
+  margin-left: .25rem;
+}
+.brand-icon { font-size: 1.3rem; }
+
+.search-form  { max-width: 360px; width: 100%; }
+.search-input { border-radius: var(--radius) 0 0 var(--radius) !important; }
+.btn-search {
+  background: rgba(255,255,255,.15);
+  border: none;
+  color: #fff;
+  border-radius: 0 var(--radius) var(--radius) 0 !important;
+  padding: .375rem .75rem;
+  transition: background .15s;
+}
+.btn-search:hover { background: rgba(255,255,255,.25); color: #fff; }
+
+.cart-link  { padding: .4rem .5rem !important; position: relative; }
+.cart-badge {
+  position: absolute;
+  top: 0; right: -2px;
+  font-size: .6rem;
+  padding: .2em .45em;
+  min-width: 1.1em;
+}
+.nav-admin { font-weight: 600 !important; color: #FFD54F !important; }
+
+.avatar-circle {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 700;
+  color: #fff;
+}
+
+/* ─── Product cards ──────────────────────────────────────────────────────── */
+.product-card {
+  border-radius: var(--radius);
+  transition: transform .18s, box-shadow .18s;
+  overflow: hidden;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.1) !important;
+}
+
+.product-img-link { display: block; position: relative; }
+.product-img {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform .25s;
+}
+.product-card:hover .product-img { transform: scale(1.04); }
+
+.product-img-placeholder {
+  height: 180px;
+  background: #f0f0f0;
+}
+
+.product-name { line-height: 1.3; min-height: 2.6em; }
+
+.product-price {
+  color: var(--vacadari-primary);
+  font-size: 1.1rem;
+}
+
+/* ─── Category sidebar ───────────────────────────────────────────────────── */
+.active-cat {
+  background-color: var(--vacadari-light) !important;
+  color: var(--vacadari-primary) !important;
+  font-weight: 600;
+  border-left: 3px solid var(--vacadari-primary) !important;
+}
+
+/* ─── Detail page ────────────────────────────────────────────────────────── */
+.detail-img-wrap { background: #fff; }
+.detail-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--vacadari-primary);
+}
+
+/* ─── Cart ───────────────────────────────────────────────────────────────── */
+.table th { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }
+
+/* ─── Empty states ───────────────────────────────────────────────────────── */
+.empty-state { color: var(--text-muted); }
+.empty-state .display-1 { opacity: .3; }
+
+/* ─── Auth forms ─────────────────────────────────────────────────────────── */
+.auth-icon { font-size: 3rem; }
+
+/* ─── Messages ───────────────────────────────────────────────────────────── */
+.messages-container .alert {
+  border-radius: var(--radius);
+  margin-bottom: .4rem;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+.footer { background: #1a1a2e !important; }
+
+/* ─── Dropdown ───────────────────────────────────────────────────────────── */
+.dropdown-menu {
+  border-radius: var(--radius);
+  font-size: .9rem;
+  min-width: 200px;
+}
+.dropdown-item { padding: .5rem 1rem; border-radius: calc(var(--radius) - 2px); }
+.dropdown-item:hover { background: var(--vacadari-light); }
+
+/* ─── Cards global ───────────────────────────────────────────────────────── */
+.card { border-radius: var(--radius); }
+.card-header { border-radius: var(--radius) var(--radius) 0 0 !important; }
+
+/* ─── Badges ─────────────────────────────────────────────────────────────── */
+.badge { font-weight: 500; }
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 575px) {
+  .search-form { max-width: 100%; }
+  .product-img, .product-img-placeholder { height: 140px; }
+  .detail-price { font-size: 1.5rem; }
+}

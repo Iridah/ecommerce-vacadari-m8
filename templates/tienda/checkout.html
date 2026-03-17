@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load tienda_tags %}
+
+{% block title %}Confirmar compra · Vacadari{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width:760px;">
+  <h1 class="h3 fw-bold mb-4">
+    <i class="bi bi-bag-check me-2 text-warning"></i>Confirmar compra
+  </h1>
+
+  <div class="row g-4">
+
+    <!-- Formulario -->
+    <div class="col-md-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-vacadari text-white fw-semibold">
+          <i class="bi bi-geo-alt me-2"></i>Datos de entrega
+        </div>
+        <div class="card-body">
+          <form method="POST" action="{% url 'tienda:checkout' %}" id="checkoutForm">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Nombre completo</label>
+              <input type="text" class="form-control bg-light"
+                     value="{{ user.get_full_name|default:user.username }}" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Correo electrónico</label>
+              <input type="email" class="form-control bg-light"
+                     value="{{ user.email }}" readonly>
+            </div>
+
+            <div class="mb-4">
+              <label for="direccion" class="form-label fw-semibold">
+                Dirección de envío <span class="text-danger">*</span>
+              </label>
+              <textarea name="direccion" id="direccion" rows="2"
+                        class="form-control" required
+                        placeholder="Calle, número, comuna, ciudad"></textarea>
+              <div class="invalid-feedback">La dirección es obligatoria.</div>
+            </div>
+
+            <button type="submit" class="btn btn-vacadari w-100 btn-lg" id="btnConfirmar">
+              <i class="bi bi-check2-circle me-2"></i>Confirmar pedido — {{ total|clp }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="col-md-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header fw-semibold bg-light">
+          <i class="bi bi-list-ul me-2"></i>Tu pedido
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for item in items %}
+            <li class="list-group-item d-flex justify-content-between align-items-start px-3 py-2">
+              <div>
+                <div class="fw-semibold small">{{ item.producto.nombre }}</div>
+                <small class="text-muted">× {{ item.cantidad }}</small>
+              </div>
+              <span class="fw-semibold small">{{ item.subtotal|clp }}</span>
+            </li>
+            {% endfor %}
+            <li class="list-group-item d-flex justify-content-between fw-bold px-3 py-2 bg-light">
+              <span>Total a pagar</span>
+              <span class="text-vacadari fs-5">{{ total|clp }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-muted small text-center mt-2">
+        <i class="bi bi-info-circle me-1"></i>
+        Al confirmar, el stock se actualiza automáticamente.
+      </p>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Validación HTML5 + prevenir doble submit
+  const form = document.getElementById('checkoutForm');
+  const btn  = document.getElementById('btnConfirmar');
+  form.addEventListener('submit', e => {
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      form.classList.add('was-validated');
+      return;
+    }
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Procesando…';
+  });
+</script>
+{% endblock %}

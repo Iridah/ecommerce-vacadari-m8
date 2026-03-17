@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} · Vacadari{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width:680px;">
+
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="{% url 'tienda:admin_productos' %}">Gestión de productos</a>
+      </li>
+      <li class="breadcrumb-item active">{{ titulo }}</li>
+    </ol>
+  </nav>
+
+  <h1 class="h3 fw-bold mb-4">
+    <i class="bi bi-box me-2 text-warning"></i>{{ titulo }}
+  </h1>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <form method="POST" enctype="multipart/form-data" id="productoForm" novalidate>
+        {% csrf_token %}
+
+        <!-- Nombre -->
+        <div class="mb-3">
+          <label for="{{ form.nombre.id_for_label }}" class="form-label fw-semibold">
+            {{ form.nombre.label }} <span class="text-danger">*</span>
+          </label>
+          {{ form.nombre }}
+          {% if form.nombre.errors %}
+            <div class="text-danger small mt-1">
+              {% for err in form.nombre.errors %}{{ err }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Categoría -->
+        <div class="mb-3">
+          <label for="{{ form.categoria.id_for_label }}" class="form-label fw-semibold">
+            {{ form.categoria.label }} <span class="text-danger">*</span>
+          </label>
+          {{ form.categoria }}
+          {% if form.categoria.errors %}
+            <div class="text-danger small mt-1">
+              {% for err in form.categoria.errors %}{{ err }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Descripción -->
+        <div class="mb-3">
+          <label for="{{ form.descripcion.id_for_label }}" class="form-label fw-semibold">
+            {{ form.descripcion.label }}
+          </label>
+          {{ form.descripcion }}
+          {% if form.descripcion.errors %}
+            <div class="text-danger small mt-1">
+              {% for err in form.descripcion.errors %}{{ err }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Precio y Stock -->
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label for="{{ form.precio.id_for_label }}" class="form-label fw-semibold">
+              {{ form.precio.label }} <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              {{ form.precio }}
+            </div>
+            {% if form.precio.errors %}
+              <div class="text-danger small mt-1">
+                {% for err in form.precio.errors %}{{ err }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="col-sm-6">
+            <label for="{{ form.stock.id_for_label }}" class="form-label fw-semibold">
+              {{ form.stock.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.stock }}
+            {% if form.stock.errors %}
+              <div class="text-danger small mt-1">
+                {% for err in form.stock.errors %}{{ err }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Imagen -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ form.imagen.label }}</label>
+          {% if producto and producto.imagen %}
+            <div class="mb-2 d-flex align-items-center gap-3">
+              <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}"
+                   class="rounded border" style="height:72px; object-fit:cover;">
+              <span class="text-muted small">Imagen actual. Selecciona otra para reemplazarla.</span>
+            </div>
+          {% endif %}
+          {{ form.imagen }}
+          {% if form.imagen.errors %}
+            <div class="text-danger small mt-1">
+              {% for err in form.imagen.errors %}{{ err }}{% endfor %}
+            </div>
+          {% endif %}
+          <div class="form-text">Formatos: JPG, PNG, WEBP. Recomendado: 600×600 px.</div>
+        </div>
+
+        <!-- Disponible -->
+        <div class="mb-4">
+          <div class="form-check form-switch">
+            {{ form.disponible }}
+            <label class="form-check-label fw-semibold"
+                   for="{{ form.disponible.id_for_label }}">
+              {{ form.disponible.label }}
+            </label>
+          </div>
+          <div class="form-text">Si está desactivado, el producto no aparece en el catálogo.</div>
+        </div>
+
+        <!-- Errores generales -->
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {% for err in form.non_field_errors %}{{ err }}{% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Botones -->
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-vacadari px-4">
+            <i class="bi bi-check-lg me-1"></i>{{ accion }}
+          </button>
+          <a href="{% url 'tienda:admin_productos' %}" class="btn btn-outline-secondary px-4">
+            Cancelar
+          </a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

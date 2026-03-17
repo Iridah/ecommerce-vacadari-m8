@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load tienda_tags %}
+
+{% block title %}Mi perfil · Vacadari{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width:700px;">
+  <h1 class="h3 fw-bold mb-4">
+    <i class="bi bi-person-circle me-2 text-warning"></i>Mi perfil
+  </h1>
+
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="avatar-lg d-flex align-items-center justify-content-center
+                    bg-vacadari text-white rounded-circle fw-bold"
+             style="width:60px;height:60px;font-size:1.5rem;">
+          {{ user.first_name|first|upper|default:user.username|first|upper }}
+        </div>
+        <div>
+          <h5 class="mb-0 fw-bold">{{ user.get_full_name|default:user.username }}</h5>
+          <p class="text-muted small mb-0">{{ user.email }}</p>
+          {% if user.is_staff %}
+          <span class="badge bg-warning text-dark mt-1">
+            <i class="bi bi-shield-check me-1"></i>Administrador
+          </span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="row text-muted small g-2">
+        <div class="col-sm-6">
+          <i class="bi bi-calendar me-1"></i>
+          Miembro desde {{ user.date_joined|date:"d/m/Y" }}
+        </div>
+        <div class="col-sm-6">
+          <i class="bi bi-bag-check me-1"></i>
+          {{ ordenes|length }} pedido{{ ordenes|length|pluralize }} realizado{{ ordenes|length|pluralize }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Últimos pedidos -->
+  <h5 class="fw-semibold mb-3">
+    <i class="bi bi-clock-history me-2 text-warning"></i>Últimos pedidos
+  </h5>
+
+  {% if ordenes %}
+  {% for orden in ordenes %}
+  <div class="card border-0 shadow-sm mb-2">
+    <div class="card-body py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <span class="fw-semibold small">Orden #{{ orden.pk }}</span>
+        <span class="text-muted small ms-2">{{ orden.creada|date:"d/m/Y" }}</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="fw-bold small text-vacadari">{{ orden.total|clp }}</span>
+        <span class="badge bg-success-subtle text-success-emphasis small">
+          {{ orden.get_estado_display }}
+        </span>
+        <a href="{% url 'tienda:confirmacion_orden' orden.pk %}"
+           class="btn btn-outline-secondary btn-sm py-0 px-2">
+          <i class="bi bi-eye"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="text-end mt-2">
+    <a href="{% url 'tienda:mis_ordenes' %}" class="btn btn-outline-secondary btn-sm">
+      Ver todos los pedidos <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+  {% else %}
+  <div class="text-muted text-center py-4">
+    <i class="bi bi-bag-x fs-2 d-block mb-2"></i>
+    Aún no tienes pedidos.
+    <a href="{% url 'tienda:catalogo' %}" class="d-block mt-2 btn btn-vacadari btn-sm">
+      Ir al catálogo
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
