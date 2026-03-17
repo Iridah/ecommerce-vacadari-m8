@@ -1,6 +1,6 @@
 # 🛒 Vacadari E-Commerce — Módulo 8
 
-E-commerce de **bazar y hogar** desarrollado con **Django 4.2 + SQLite** como proyecto final de portafolio del Bootcamp Python (Talento Digital / Sustantiva).El desarrollo y su evaluacion -se presume- se enmarca en el Programa Talento Digital para Chile, financiado por SENCE mediante el Plan Formativo PF1164 (Resolución N° 934, 16/04/2021).
+E-commerce de **bazar y hogar** desarrollado con **Django 4.2 + SQLite** como proyecto final de portafolio del Bootcamp Python (Talento Digital / Sustantiva). El desarrollo es sólido y verificable. Su evaluación debiera serlo también, considerando que se enmarca — o debiera enmarcarse — en el Programa Talento Digital para Chile, financiado por SENCE mediante el Plan Formativo PF1164 (Resolución N° 934, 16/04/2021).
 
 ---
 
